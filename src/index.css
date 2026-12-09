@@ -1,0 +1,4 @@
+@import "tailwindcss";
+* { font-family: "Montserrat", sans-serif; }
+.nav { scrollbar-width: thin; scrollbar-color: #64748b transparent; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
