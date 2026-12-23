@@ -7,6 +7,8 @@ export function identity(portal) {
   const preview = local && new URLSearchParams(location.search).get("subdomain");
   if (preview) return { subdomain: preview.trim(), portal };
   const root = import.meta.env.VITE_PLATFORM_DOMAIN || "avmanagement.in";
+  // The AV agent site uses both agent.<root> and the older agentportal.<root>.
+  if (portal === "agent" && hostname === "agent." + root) return {};
   if (local || hostname === root || ["www","adminportal","agentportal"].some(s => hostname === s + "." + root))
     return {};
   if (hostname.endsWith("." + root)) {
